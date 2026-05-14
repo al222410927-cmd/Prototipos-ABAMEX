@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Módulo de Gestión de Video – Abamex</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet"/>
+  <!-- Estilos propios -->
+  <link rel="stylesheet" href="videos.css"/>
+</head>
+<body>
+
+  <!-- MAIN -->
+  <main class="main-content">
+
+    <!-- VISTA: LISTADO -->
+    <div id="view-listing">
+
+      <!-- Encabezado de página -->
+      <div class="page-header">
+        <h2><i class="bi bi-youtube"></i> Videos</h2>
+        <p>Explora y reproduce contenido multimedia relevante para tu negocio.</p>
+      </div>
+
+      <!-- Barra de filtros -->
+      <div class="filter-bar">
+        <select>
+          <option>Todas las categorías</option>
+          <option>Capacitación</option>
+          <option>Lubricantes motor diésel</option>
+          <option>Automotriz</option>
+        </select>
+        <select>
+          <option>Todas las líneas</option>
+          <option>Industria</option>
+          <option>Automotriz</option>
+          <option>CVL</option>
+        </select>
+        <input class="search-vid" type="text" placeholder="Buscar videos…"/>
+        <button class="filter-btn"><i class="bi bi-sliders2"></i> Filtros</button>
+      </div>
+
+      <!-- ── Reproductor principal + panel info ── -->
+      <div class="video-main-section">
+
+        <!-- Reproductor -->
+        <div class="video-player-wrap" id="main-video-container">
+          <div class="video-thumbnail-overlay" id="main-video-thumbnail" onclick="playMainVideo()">
+            <img src="../primer paquete de apartados/miniatura de video.jpeg" alt="Thumbnail Video Principal"/>
+            <div class="play-btn-large">
+              <i class="bi bi-play-fill"></i>
+            </div>
+          </div>
+          <iframe id="main-iframe"
+            src="https://player.vimeo.com/video/76979871?autoplay=0&color=1a9bb5&title=0&byline=0&portrait=0"
+            allow="autoplay; fullscreen; picture-in-picture" allowfullscreen>
+          </iframe>
+        </div>
+
+        <!-- Panel de información -->
+        <div class="video-info-panel">
+          <span class="video-category">MOBIL DELVAC</span>
+          <h4 id="main-title">Mobil Delvac 1300 Super</h4>
+          <p id="main-desc">Descubre el rendimiento y protección superior de la línea Mobil Delvac para tu motor diésel.</p>
+          <div class="info-meta">
+            <div class="info-row">
+              <span class="info-label"><i class="bi bi-people"></i> Plataforma</span>
+              <span class="info-value"><i class="bi bi-youtube"></i> YouTube</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label"><i class="bi bi-clock"></i> Duración</span>
+              <span class="info-value" id="main-dur">2:45 min</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label"><i class="bi bi-tag"></i> Categoría</span>
+              <span class="info-value" id="main-cat">Lubricantes motor diésel</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label"><i class="bi bi-briefcase"></i> Línea de negocio</span>
+              <span class="info-value" id="main-line">Industria</span>
+            </div>
+          </div>
+          <div class="video-tags">
+            <span class="tag-pill">Diésel</span>
+            <span class="tag-pill">Motor</span>
+            <span class="tag-pill">Lubricantes</span>
+            <span class="tag-pill">Industria</span>
+          </div>
+          <a href="javascript:void(0)" class="btn-vimeo" style="cursor: default;">
+            <i class="bi bi-box-arrow-up-right"></i> Ver en YouTube
+          </a>
+        </div>
+
+      </div><!-- /video-main-section -->
+
+      <!-- ══════ SECCIÓN 1: Capacitación ══════ -->
+      <div class="carousel-section">
+        <div class="section-header">
+          <h3>
+            <span class="section-icon"><i class="bi bi-mortarboard-fill"></i></span>
+            Videos de Capacitación
+          </h3>
+          <a href="#" class="see-all">Ver todos <i class="bi bi-chevron-right"></i></a>
+        </div>
+        <div class="carousel-track-outer">
+          <button class="carousel-prev" onclick="scroll(-1,'cap')"><i class="bi bi-chevron-left"></i></button>
+          <div class="carousel-track" id="track-cap">
+
+            <div class="vid-card" onclick="openDetail('cap',0)">
+              <div class="vid-thumb">
+                <img src="https://picsum.photos/id/237/200/300"
+                     onerror="this.src='https://i.vimeocdn.com/video/452001751_640'" alt="Capacitación 1"/>
+                <div class="duration">3:12</div>
+                <div class="play-overlay"><div class="play-circle"><i class="bi bi-play-fill"></i></div></div>
+              </div>
+              <div class="vid-card-body">
+                <h6>Mobil 1™ Performance – Introducción</h6>
+                <p>Máximo rendimiento para cada kilómetro. Conoce los beneficios del aceite sintético premium.</p>
+                <div class="vid-card-footer">
+                    <span class="vid-cat">Capacitación</span>
+                    <span class="vid-platform"><i class="bi bi-youtube"></i> YouTube</span>
+                  </div>
+              </div>
+            </div>
+
+            <div class="vid-card" onclick="openDetail('cap',1)">
+              <div class="vid-thumb">
+                <img src="https://picsum.photos/id/238/200/300"
+                     onerror="this.src='https://i.vimeocdn.com/video/884300735_640'" alt="Capacitación 2"/>
+                <div class="duration">4:28</div>
+                <div class="play-overlay"><div class="play-circle"><i class="bi bi-play-fill"></i></div></div>
+              </div>
+              <div class="vid-card-body">
+                <h6>Tecnología que Protege tu Motor</h6>
+                <p>Innovación y calidad en cada producto Mobil. Aprende cómo funciona la tecnología de protección avanzada.</p>
+                <div class="vid-card-footer">
+                  <span class="vid-cat">Capacitación</span>
+                  <span class="vid-platform"><i class="bi bi-youtube"></i> YouTube</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="vid-card" onclick="openDetail('cap',2)">
+              <div class="vid-thumb">
+                <img src="https://picsum.photos/id/239/200/300"
+                     onerror="this.src='https://i.vimeocdn.com/video/499134794_640'" alt="Capacitación 3"/>
+                <div class="duration">5:15</div>
+                <div class="play-overlay"><div class="play-circle"><i class="bi bi-play-fill"></i></div></div>
+              </div>
+              <div class="vid-card-body">
+                <h6>Cuidado para tu Motor Diésel</h6>
+                <p>Consejos y mejores prácticas para mayor durabilidad y eficiencia en motores de trabajo pesado.</p>
+                <div class="vid-card-footer">
+                  <span class="vid-cat">Capacitación</span>
+                  <span class="vid-platform"><i class="bi bi-vimeo"></i> Vimeo</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="vid-card" onclick="openDetail('cap',3)">
+              <div class="vid-thumb">
+                <img src="https://picsum.photos/id/240/200/300"
+                     onerror="this.src='https://i.vimeocdn.com/video/580012400_640'" alt="Capacitación 4"/>
+                <div class="duration">6:50</div>
+                <div class="play-overlay"><div class="play-circle"><i class="bi bi-play-fill"></i></div></div>
+              </div>
+              <div class="vid-card-body">
+                <h6>Guía Técnica de Lubricación Industrial</h6>
+                <p>Todo lo que necesitas saber sobre la selección y aplicación de lubricantes en entornos industriales.</p>
+                <div class="vid-card-footer">
+                  <span class="vid-cat">Capacitación</span>
+                  <span class="vid-platform"><i class="bi bi-vimeo"></i> Vimeo</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="vid-card" onclick="openDetail('cap',4)">
+              <div class="vid-thumb">
+                <img src="https://picsum.photos/seed/cap5/640/360" alt="Capacitación 5"/>
+                <div class="duration">3:45</div>
+                <div class="play-overlay"><div class="play-circle"><i class="bi bi-play-fill"></i></div></div>
+              </div>
+              <div class="vid-card-body">
+                <h6>Sistemas de Filtración Avanzados</h6>
+                <p>Descubre cómo los sistemas de filtración modernos protegen tu motor de impurezas.</p>
+                <div class="vid-card-footer">
+                  <span class="vid-cat">Capacitación</span>
+                  <span class="vid-platform"><i class="bi bi-vimeo"></i> Vimeo</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="vid-card" onclick="openDetail('cap',5)">
+              <div class="vid-thumb">
+                <img src="https://picsum.photos/seed/cap6/640/360" alt="Capacitación 6"/>
+                <div class="duration">4:12</div>
+                <div class="play-overlay"><div class="play-circle"><i class="bi bi-play-fill"></i></div></div>
+              </div>
+              <div class="vid-card-body">
+                <h6>Mantenimiento Preventivo Efectivo</h6>
+                <p>Aprende las mejores prácticas para extender la vida útil de tu equipo.</p>
+                <div class="vid-card-footer">
+                  <span class="vid-cat">Capacitación</span>
+                  <span class="vid-platform"><i class="bi bi-vimeo"></i> Vimeo</span>
+                </div>
+              </div>
+            </div>
+
+          </div><!-- /track-cap -->
+          <button class="carousel-next" onclick="scroll(1,'cap')"><i class="bi bi-chevron-right"></i></button>
+        </div>
+        <div class="carousel-dots" id="dots-cap">
+          <span class="dot active" onclick="goTo(0,'cap')"></span>
+          <span class="dot" onclick="goTo(1,'cap')"></span>
+        </div>
+      </div><!-- /carousel capacitación -->
+
+      <!-- ══════ SECCIÓN 2: Más Recomendados ══════ -->
+      <div class="carousel-section">
+        <div class="section-header">
+          <h3>
+            <span class="section-icon"><i class="bi bi-star-fill"></i></span>
+            Más Recomendados
+          </h3>
+          <a href="#" class="see-all">Ver todos <i class="bi bi-chevron-right"></i></a>
+        </div>
+        <div class="carousel-track-outer">
+          <button class="carousel-prev" onclick="scroll(-1,'rec')"><i class="bi bi-chevron-left"></i></button>
+          <div class="carousel-track" id="track-rec">
+
+            <div class="vid-card" onclick="openDetail('rec',0)">
+              <div class="vid-thumb">
+                <img src="https://picsum.photos/id/241/200/300"
+                     onerror="this.src='https://i.vimeocdn.com/video/76979871_640'" alt="Recomendado 1"/>
+                <div class="duration">2:45</div>
+                <div class="play-overlay"><div class="play-circle"><i class="bi bi-play-fill"></i></div></div>
+              </div>
+              <div class="vid-card-body">
+                <h6>Mobil Delvac 1300 Super</h6>
+                <p>Rendimiento y protección superior de la línea Mobil Delvac para motor diésel de trabajo pesado.</p>
+                <div class="vid-card-footer">
+                  <span class="vid-cat">Lubricantes diésel</span>
+                  <span class="vid-platform"><i class="bi bi-vimeo"></i> Vimeo</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="vid-card" onclick="openDetail('rec',1)">
+              <div class="vid-thumb">
+                <img src="https://picsum.photos/id/242/200/300"
+                     onerror="this.src='https://i.vimeocdn.com/video/135993600_640'" alt="Recomendado 2"/>
+                <div class="duration">1:58</div>
+                <div class="play-overlay"><div class="play-circle"><i class="bi bi-play-fill"></i></div></div>
+              </div>
+              <div class="vid-card-body">
+                <h6>Mobil Delvac MX ESP</h6>
+                <p>Protección avanzada para motores diésel modernos con tecnología de formulación de última generación.</p>
+                <div class="vid-card-footer">
+                  <span class="vid-cat">Automotriz</span>
+                  <span class="vid-platform"><i class="bi bi-vimeo"></i> Vimeo</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="vid-card" onclick="openDetail('rec',2)">
+              <div class="vid-thumb">
+                <img src="https://picsum.photos/id/243/200/300"
+                     onerror="this.src='https://i.vimeocdn.com/video/362493786_640'" alt="Recomendado 3"/>
+                <div class="duration">3:30</div>
+                <div class="play-overlay"><div class="play-circle"><i class="bi bi-play-fill"></i></div></div>
+              </div>
+              <div class="vid-card-body">
+                <h6>Innovación Mobil – Serie Industrial</h6>
+                <p>Descubre la línea completa de soluciones industriales diseñadas para maximizar el desempeño de tu equipo.</p>
+                <div class="vid-card-footer">
+                  <span class="vid-cat">Industria</span>
+                  <span class="vid-platform"><i class="bi bi-vimeo"></i> Vimeo</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="vid-card" onclick="openDetail('rec',3)">
+              <div class="vid-thumb">
+                <img src="https://picsum.photos/id/244/200/300"
+                     onerror="this.src='https://i.vimeocdn.com/video/440448931_640'" alt="Recomendado 4"/>
+                <div class="duration">2:12</div>
+                <div class="play-overlay"><div class="play-circle"><i class="bi bi-play-fill"></i></div></div>
+              </div>
+              <div class="vid-card-body">
+                <h6>Mobil Pegasus – Compresores de Gas</h6>
+                <p>Soluciones especializadas para la industria de compresores con alto desempeño y durabilidad comprobada.</p>
+                <div class="vid-card-footer">
+                  <span class="vid-cat">Gas / Industrial</span>
+                  <span class="vid-platform"><i class="bi bi-vimeo"></i> Vimeo</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="vid-card" onclick="openDetail('rec',4)">
+              <div class="vid-thumb">
+                <img src="https://picsum.photos/seed/rec5/640/360" alt="Recomendado 5"/>
+                <div class="duration">3:58</div>
+                <div class="play-overlay"><div class="play-circle"><i class="bi bi-play-fill"></i></div></div>
+              </div>
+              <div class="vid-card-body">
+                <h6>Aceites Sintéticos Premium Mobil</h6>
+                <p>Rendimiento superior y protección duradera para motores de última generación.</p>
+                <div class="vid-card-footer">
+                  <span class="vid-cat">Automotriz</span>
+                  <span class="vid-platform"><i class="bi bi-vimeo"></i> Vimeo</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="vid-card" onclick="openDetail('rec',5)">
+              <div class="vid-thumb">
+                <img src="https://picsum.photos/seed/rec6/640/360" alt="Recomendado 6"/>
+                <div class="duration">2:35</div>
+                <div class="play-overlay"><div class="play-circle"><i class="bi bi-play-fill"></i></div></div>
+              </div>
+              <div class="vid-card-body">
+                <h6>Soluciones para Flotillas Comerciales</h6>
+                <p>Optimiza la eficiencia y reduce costos operacionales en tu flota de vehículos.</p>
+                <div class="vid-card-footer">
+                  <span class="vid-cat">Automotriz</span>
+                  <span class="vid-platform"><i class="bi bi-vimeo"></i> Vimeo</span>
+                </div>
+              </div>
+            </div>
+
+          </div><!-- /track-rec -->
+          <button class="carousel-next" onclick="scroll(1,'rec')"><i class="bi bi-chevron-right"></i></button>
+        </div>
+        <div class="carousel-dots" id="dots-rec">
+          <span class="dot active" onclick="goTo(0,'rec')"></span>
+          <span class="dot" onclick="goTo(1,'rec')"></span>
+        </div>
+      </div><!-- /carousel recomendados -->
+
+      <!-- ══════ SECCIÓN 3: Vistos Recientemente ══════ -->
+      <div class="carousel-section">
+        <div class="section-header">
+          <h3>
+            <span class="section-icon"><i class="bi bi-clock-history"></i></span>
+            Vistos Recientemente
+          </h3>
+          <a href="#" class="see-all">Ver todos <i class="bi bi-chevron-right"></i></a>
+        </div>
+        <div class="carousel-track-outer">
+          <button class="carousel-prev" onclick="scroll(-1,'his')"><i class="bi bi-chevron-left"></i></button>
+          <div class="carousel-track" id="track-his">
+
+            <div class="vid-card" onclick="openDetail('his',0)">
+              <div class="vid-thumb">
+                <img src="https://picsum.photos/id/245/200/300"
+                     onerror="this.src='https://i.vimeocdn.com/video/499134794_640'" alt="Reciente 1"/>
+                <div class="duration">5:15</div>
+                <div class="play-overlay"><div class="play-circle"><i class="bi bi-play-fill"></i></div></div>
+              </div>
+              <div class="vid-card-body">
+                <h6>Cuidado para tu Motor</h6>
+                <p>Visto hace 2 horas. Mejores prácticas para mayor durabilidad de motores en operaciones intensivas.</p>
+                <div class="vid-card-footer">
+                  <span class="vid-cat">Capacitación</span>
+                  <span class="vid-platform"><i class="bi bi-vimeo"></i> Vimeo</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="vid-card" onclick="openDetail('his',1)">
+              <div class="vid-thumb">
+                <img src="https://picsum.photos/id/246/200/300"
+                     onerror="this.src='https://i.vimeocdn.com/video/884300735_640'" alt="Reciente 2"/>
+                <div class="duration">4:28</div>
+                <div class="play-overlay"><div class="play-circle"><i class="bi bi-play-fill"></i></div></div>
+              </div>
+              <div class="vid-card-body">
+                <h6>Tecnología que Protege</h6>
+                <p>Visto ayer. Recorre los fundamentos de la tecnología de protección avanzada de productos Mobil.</p>
+                <div class="vid-card-footer">
+                  <span class="vid-cat">Capacitación</span>
+                  <span class="vid-platform"><i class="bi bi-vimeo"></i> Vimeo</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="vid-card" onclick="openDetail('his',2)">
+              <div class="vid-thumb">
+                <img src="https://picsum.photos/id/247/200/300"
+                     onerror="this.src='https://i.vimeocdn.com/video/135993600_640'" alt="Reciente 3"/>
+                <div class="duration">1:58</div>
+                <div class="play-overlay"><div class="play-circle"><i class="bi bi-play-fill"></i></div></div>
+              </div>
+              <div class="vid-card-body">
+                <h6>Mobil Delvac MX ESP</h6>
+                <p>Visto hace 3 días. Protección avanzada para motores diésel modernos con la más reciente formulación.</p>
+                <div class="vid-card-footer">
+                  <span class="vid-cat">Automotriz</span>
+                  <span class="vid-platform"><i class="bi bi-vimeo"></i> Vimeo</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="vid-card" onclick="openDetail('his',3)">
+              <div class="vid-thumb">
+                <img src="https://picsum.photos/id/248/200/300"
+                     onerror="this.src='https://i.vimeocdn.com/video/362493786_640'" alt="Reciente 4"/>
+                <div class="duration">3:30</div>
+                <div class="play-overlay"><div class="play-circle"><i class="bi bi-play-fill"></i></div></div>
+              </div>
+              <div class="vid-card-body">
+                <h6>Innovación Mobil Industrial</h6>
+                <p>Visto hace 5 días. Línea completa de soluciones industriales para maximizar el desempeño.</p>
+                <div class="vid-card-footer">
+                  <span class="vid-cat">Industria</span>
+                  <span class="vid-platform"><i class="bi bi-vimeo"></i> Vimeo</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="vid-card" onclick="openDetail('his',4)">
+              <div class="vid-thumb">
+                <img src="https://picsum.photos/seed/his5/640/360" alt="Reciente 5"/>
+                <div class="duration">2:50</div>
+                <div class="play-overlay"><div class="play-circle"><i class="bi bi-play-fill"></i></div></div>
+              </div>
+              <div class="vid-card-body">
+                <h6>Lubricantes para Equipos Pesados</h6>
+                <p>Visto hace 1 semana. Descubre las ventajas de Mobil para maquinaria industrial.</p>
+                <div class="vid-card-footer">
+                  <span class="vid-cat">Industria</span>
+                  <span class="vid-platform"><i class="bi bi-vimeo"></i> Vimeo</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="vid-card" onclick="openDetail('his',5)">
+              <div class="vid-thumb">
+                <img src="https://picsum.photos/seed/his6/640/360" alt="Reciente 6"/>
+                <div class="duration">4:05</div>
+                <div class="play-overlay"><div class="play-circle"><i class="bi bi-play-fill"></i></div></div>
+              </div>
+              <div class="vid-card-body">
+                <h6>Eficiencia en Motores Diésel</h6>
+                <p>Visto hace 8 días. Optimiza el rendimiento y reduce consumo de combustible.</p>
+                <div class="vid-card-footer">
+                  <span class="vid-cat">Capacitación</span>
+                  <span class="vid-platform"><i class="bi bi-vimeo"></i> Vimeo</span>
+                </div>
+              </div>
+            </div>
+
+          </div><!-- /track-his -->
+          <button class="carousel-next" onclick="scroll(1,'his')"><i class="bi bi-chevron-right"></i></button>
+        </div>
+        <div class="carousel-dots" id="dots-his">
+          <span class="dot active" onclick="goTo(0,'his')"></span>
+          <span class="dot" onclick="goTo(1,'his')"></span>
+        </div>
+      </div><!-- /carousel historial -->
+
+    </div><!-- /view-listing -->
+
+    <!-- ══════ VISTA: DETALLE DE VIDEO ══════ -->
+    <div id="view-detail">
+
+      <button class="back-btn" onclick="goBack()">
+        <i class="bi bi-arrow-left"></i> Volver a Videos
+      </button>
+
+      <div class="detail-layout">
+
+        <!-- Columna principal -->
+        <div class="detail-main">
+
+          <!-- Reproductor -->
+          <div class="video-player-wrap" style="margin-bottom:18px;">
+            <iframe id="detail-iframe"
+              src=""
+              allow="autoplay; fullscreen; picture-in-picture" allowfullscreen>
+            </iframe>
+          </div>
+
+          <!-- Info del video activo -->
+          <div style="background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin-bottom:18px;">
+            <h4 id="detail-title" style="font-size:1.1rem;font-weight:800;color:var(--teal-dark);margin-bottom:8px;"></h4>
+            <p id="detail-desc" style="font-size:.82rem;color:var(--text-muted);line-height:1.55;margin-bottom:14px;"></p>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+              <span class="tag-pill" id="detail-cat-pill"></span>
+              <span class="tag-pill" id="detail-line-pill"></span>
+              <span style="font-size:.75rem;color:var(--text-muted);margin-left:auto;display:flex;align-items:center;gap:5px;">
+                <i class="bi bi-eye-fill" style="color:var(--teal-light);"></i>
+                <span id="detail-views">1,248 vistas</span>
+              </span>
+              <a id="detail-vimeo-link" href="javascript:void(0)" class="btn-vimeo" style="width:auto;padding:7px 14px;font-size:.78rem;cursor: default;">
+                <i class="bi bi-box-arrow-up-right"></i> Ver en YouTube
+              </a>
+            </div>
+          </div>
+
+          <!-- Sección A: Más Capacitación (carousel tipo YouTube) -->
+          <div class="carousel-section">
+            <div class="section-header">
+              <h3>
+                <span class="section-icon"><i class="bi bi-mortarboard-fill"></i></span>
+                Más Capacitación
+              </h3>
+            </div>
+            <div class="carousel-track-outer">
+              <button class="carousel-prev" onclick="scroll(-1,'dt1')"><i class="bi bi-chevron-left"></i></button>
+              <div class="carousel-track" id="track-dt1">
+
+                <div class="vid-card" onclick="switchDetailVideo('https://player.vimeo.com/video/76979871','Mobil Delvac 1300 Super','Rendimiento y protección para tu motor diésel.','2:45','Lubricantes diésel','Industria','https://vimeo.com/76979871','1,892 vistas')">
+                  <div class="vid-thumb">
+                    <img src="https://picsum.photos/seed/dt11/640/360" alt="v1"/>
+                    <div class="duration">2:45</div>
+                    <div class="play-overlay"><div class="play-circle"><i class="bi bi-play-fill"></i></div></div>
+                  </div>
+                  <div class="vid-card-body">
+                    <h6>Mobil Delvac 1300 Super</h6>
+                    <p>Rendimiento y protección para motores diésel de trabajo pesado.</p>
+                    <div class="vid-card-footer">
+                      <span class="vid-cat">Capacitación</span>
+                      <span class="vid-platform"><i class="bi bi-youtube"></i> YouTube</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="vid-card" onclick="switchDetailVideo('https://player.vimeo.com/video/135993600','Mobil Delvac MX ESP','Protección avanzada para motores diésel modernos.','1:58','Automotriz','Automotriz','https://vimeo.com/135993600','987 vistas')">
+                  <div class="vid-thumb">
+                    <img src="https://picsum.photos/seed/dt12/640/360" alt="v2"/>
+                    <div class="duration">1:58</div>
+                    <div class="play-overlay"><div class="play-circle"><i class="bi bi-play-fill"></i></div></div>
+                  </div>
+                  <div class="vid-card-body">
+                    <h6>Mobil Delvac MX ESP</h6>
+                    <p>Protección avanzada para motores diésel modernos con tecnología de punta.</p>
+                    <div class="vid-card-footer">
+                      <span class="vid-cat">Capacitación</span>
+                      <span class="vid-platform"><i class="bi bi-youtube"></i> YouTube</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="vid-card" onclick="switchDetailVideo('https://player.vimeo.com/video/362493786','Innovación Mobil Industrial','Soluciones para la industria con máximo desempeño.','3:30','Industria','Industria','https://vimeo.com/362493786','745 vistas')">
+                  <div class="vid-thumb">
+                    <img src="https://picsum.photos/seed/dt13/640/360" alt="v3"/>
+                    <div class="duration">3:30</div>
+                    <div class="play-overlay"><div class="play-circle"><i class="bi bi-play-fill"></i></div></div>
+                  </div>
+                  <div class="vid-card-body">
+                    <h6>Innovación Mobil Industrial</h6>
+                    <p>Línea completa de soluciones industriales para maximizar el desempeño.</p>
+                    <div class="vid-card-footer">
+                      <span class="vid-cat">Capacitación</span>
+                      <span class="vid-platform"><i class="bi bi-youtube"></i> YouTube</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="vid-card" onclick="switchDetailVideo('https://player.vimeo.com/video/440448931','Mobil Pegasus – Compresores','Soluciones especializadas para compresores de gas.','2:12','Gas / Industrial','CVL','https://vimeo.com/440448931','512 vistas')">
+                  <div class="vid-thumb">
+                    <img src="https://picsum.photos/seed/dt14/640/360" alt="v4"/>
+                    <div class="duration">2:12</div>
+                    <div class="play-overlay"><div class="play-circle"><i class="bi bi-play-fill"></i></div></div>
+                  </div>
+                  <div class="vid-card-body">
+                    <h6>Mobil Pegasus – Compresores</h6>
+                    <p>Soluciones especializadas para compresores de gas de alto desempeño.</p>
+                    <div class="vid-card-footer">
+                      <span class="vid-cat">Capacitación</span>
+                      <span class="vid-platform"><i class="bi bi-youtube"></i> YouTube</span>
+                    </div>
+                  </div>
+                </div>
+
+              </div><!-- /track-dt1 -->
+              <button class="carousel-next" onclick="scroll(1,'dt1')"><i class="bi bi-chevron-right"></i></button>
+            </div>
+            <div class="carousel-dots" id="dots-dt1">
+              <span class="dot active" onclick="goTo(0,'dt1')"></span>
+              <span class="dot" onclick="goTo(1,'dt1')"></span>
+            </div>
+          </div>
+
+          <!-- Sección B: Recomendados para Ti -->
+          <div class="carousel-section">
+            <div class="section-header">
+              <h3>
+                <span class="section-icon"><i class="bi bi-star-fill"></i></span>
+                Recomendados para Ti
+              </h3>
+            </div>
+            <div class="carousel-track-outer">
+              <button class="carousel-prev" onclick="scroll(-1,'dt2')"><i class="bi bi-chevron-left"></i></button>
+              <div class="carousel-track" id="track-dt2">
+
+                <div class="vid-card" onclick="switchDetailVideo('https://player.vimeo.com/video/884300735','Tecnología que Protege','Innovación en cada producto Mobil para todos los entornos.','4:28','Capacitación','Industria','https://vimeo.com/884300735','2,310 vistas')">
+                  <div class="vid-thumb">
+                    <img src="https://picsum.photos/seed/dt21/640/360" alt="r1"/>
+                    <div class="duration">4:28</div>
+                    <div class="play-overlay"><div class="play-circle"><i class="bi bi-play-fill"></i></div></div>
+                  </div>
+                  <div class="vid-card-body">
+                    <h6>Tecnología que Protege</h6>
+                    <p>Innovación y calidad en cada producto Mobil para todos los entornos industriales.</p>
+                    <div class="vid-card-footer">
+                      <span class="vid-cat">Recomendado</span>
+                      <span class="vid-platform"><i class="bi bi-youtube"></i> YouTube</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="vid-card" onclick="switchDetailVideo('https://player.vimeo.com/video/499134794','Cuidado para tu Motor','Mejores prácticas para la durabilidad del motor.','5:15','Capacitación','Automotriz','https://vimeo.com/499134794','1,567 vistas')">
+                  <div class="vid-thumb">
+                    <img src="https://picsum.photos/seed/dt22/640/360" alt="r2"/>
+                    <div class="duration">5:15</div>
+                    <div class="play-overlay"><div class="play-circle"><i class="bi bi-play-fill"></i></div></div>
+                  </div>
+                  <div class="vid-card-body">
+                    <h6>Cuidado para tu Motor</h6>
+                    <p>Consejos y mejores prácticas para mayor durabilidad en operaciones de alta exigencia.</p>
+                    <div class="vid-card-footer">
+                      <span class="vid-cat">Recomendado</span>
+                      <span class="vid-platform"><i class="bi bi-vimeo"></i> Vimeo</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="vid-card" onclick="switchDetailVideo('https://player.vimeo.com/video/452001751','Mobil 1™ Performance','Máximo rendimiento para cada kilómetro.','3:12','Capacitación','Automotriz','https://vimeo.com/452001751','3,120 vistas')">
+                  <div class="vid-thumb">
+                    <img src="https://picsum.photos/seed/dt23/640/360" alt="r3"/>
+                    <div class="duration">3:12</div>
+                    <div class="play-overlay"><div class="play-circle"><i class="bi bi-play-fill"></i></div></div>
+                  </div>
+                  <div class="vid-card-body">
+                    <h6>Mobil 1™ Performance</h6>
+                    <p>Máximo rendimiento para cada kilómetro con la tecnología sintética más avanzada.</p>
+                    <div class="vid-card-footer">
+                      <span class="vid-cat">Recomendado</span>
+                      <span class="vid-platform"><i class="bi bi-vimeo"></i> Vimeo</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="vid-card" onclick="switchDetailVideo('https://player.vimeo.com/video/580012400','Lubricación en Flota','Guía de lubricación para flotas de transporte pesado.','6:50','Industria','CVL','https://vimeo.com/580012400','890 vistas')">
+                  <div class="vid-thumb">
+                    <img src="https://picsum.photos/seed/dt24/640/360" alt="r4"/>
+                    <div class="duration">6:50</div>
+                    <div class="play-overlay"><div class="play-circle"><i class="bi bi-play-fill"></i></div></div>
+                  </div>
+                  <div class="vid-card-body">
+                    <h6>Lubricación en Flota</h6>
+                    <p>Guía técnica de lubricación para flotas de transporte pesado y logística.</p>
+                    <div class="vid-card-footer">
+                      <span class="vid-cat">Recomendado</span>
+                      <span class="vid-platform"><i class="bi bi-vimeo"></i> Vimeo</span>
+                    </div>
+                  </div>
+                </div>
+
+              </div><!-- /track-dt2 -->
+              <button class="carousel-next" onclick="scroll(1,'dt2')"><i class="bi bi-chevron-right"></i></button>
+            </div>
+            <div class="carousel-dots" id="dots-dt2">
+              <span class="dot active" onclick="goTo(0,'dt2')"></span>
+              <span class="dot" onclick="goTo(1,'dt2')"></span>
+            </div>
+          </div>
+
+        </div><!-- /detail-main -->
+
+      </div><!-- /detail-layout -->
+    </div><!-- /view-detail -->
+
+  </main>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+  /* ═══════════════════════════════════════════════
+     scripts.js — Carruseles y navegación de vistas
+     ═══════════════════════════════════════════════ */
+
+  /* ── Estado de carruseles ─────────────────────── */
+  const carousels = { cap:0, rec:0, his:0, dt1:0, dt2:0 };
+
+  function getVisibleCount(id) {
+    const track = getTrack(id);
+    if (!track) return 4;
+    const trackWidth = track.parentElement.offsetWidth;
+    const card = track.querySelector('.vid-card');
+    if (!card) return 4;
+    const cWidth = card.offsetWidth + 14; // card + gap
+    return Math.floor(trackWidth / cWidth) || 1;
+  }
+
+  function getTrack(id) {
+    return document.getElementById('track-' + id);
+  }
+
+  function cardWidth(id) {
+    const track = getTrack(id);
+    const card  = track.querySelector('.vid-card');
+    return card ? card.offsetWidth + 14 : 0; // +gap
+  }
+
+  /* ── Avanzar / retroceder ─────────────────────── */
+  function scroll(dir, id) {
+    const track = getTrack(id);
+    const visible = getVisibleCount(id);
+    const step = cardWidth(id) * visible;
+    track.scrollLeft += dir * step;
+    
+    // Actualizar dots después de un pequeño delay para dejar que el scroll termine
+    setTimeout(() => {
+      const page = Math.round(track.scrollLeft / step);
+      carousels[id] = page;
+      const cards = track.querySelectorAll('.vid-card').length;
+      const pages = Math.ceil(cards / visible);
+      updateDots(id, pages);
+    }, 400);
+  }
+
+  /* ── Ir a página específica (dots) ───────────── */
+  function goTo(page, id) {
+    const track = getTrack(id);
+    const visible = getVisibleCount(id);
+    const step = cardWidth(id) * visible;
+    track.scrollLeft = page * step;
+    carousels[id] = page;
+    
+    const cards = track.querySelectorAll('.vid-card').length;
+    const pages = Math.ceil(cards / visible);
+    updateDots(id, pages);
+  }
+
+  // Escuchar el evento scroll para actualizar los dots cuando se desplaza manualmente
+   document.querySelectorAll('.carousel-track').forEach(track => {
+     const id = track.id.replace('track-', '');
+     
+     // Sincronizar dots al hacer scroll
+     track.addEventListener('scroll', () => {
+       const visible = getVisibleCount(id);
+       const step = cardWidth(id) * visible;
+       const page = Math.round(track.scrollLeft / step);
+       if (carousels[id] !== page) {
+         carousels[id] = page;
+         const cards = track.querySelectorAll('.vid-card').length;
+         const pages = Math.ceil(cards / visible);
+         updateDots(id, pages);
+       }
+     });
+
+     // Funcionalidad de "Clic y Arrastre" (Grab to Scroll)
+     let isDown = false;
+     let startX;
+     let scrollLeft;
+
+     track.addEventListener('mousedown', (e) => {
+       isDown = true;
+       track.classList.add('grabbing');
+       startX = e.pageX - track.offsetLeft;
+       scrollLeft = track.scrollLeft;
+     });
+     track.addEventListener('mouseleave', () => {
+       isDown = false;
+       track.classList.remove('grabbing');
+     });
+     track.addEventListener('mouseup', () => {
+       isDown = false;
+       track.classList.remove('grabbing');
+     });
+     track.addEventListener('mousemove', (e) => {
+       if (!isDown) return;
+       e.preventDefault();
+       const x = e.pageX - track.offsetLeft;
+       const walk = (x - startX) * 2; // velocidad de scroll
+       track.scrollLeft = scrollLeft - walk;
+     });
+   });
+
+  /* ── Actualizar indicadores (dots) ───────────── */
+  function updateDots(id, pages) {
+    const container = document.getElementById('dots-' + id);
+    if (!container) return;
+    container.querySelectorAll('.dot').forEach((d, i) => {
+      d.classList.toggle('active', i === carousels[id]);
+    });
+  }
+
+  /* ── Abrir detalle desde listado ─────────────── */
+  function openDetail(section, idx) {
+    const data = {
+      cap: [
+        { src:'https://player.vimeo.com/video/452001751', title:'Mobil 1™ Performance – Introducción',     desc:'Máximo rendimiento para cada kilómetro. Conoce los beneficios del aceite sintético premium de Mobil.', dur:'3:12', cat:'Capacitación',       line:'Automotriz', link:'https://vimeo.com/452001751', views:'3,120 vistas' },
+        { src:'https://player.vimeo.com/video/884300735', title:'Tecnología que Protege tu Motor',          desc:'Innovación y calidad en cada producto Mobil. Aprende cómo funciona la tecnología de protección avanzada.', dur:'4:28', cat:'Capacitación', line:'Industria',  link:'https://vimeo.com/884300735', views:'2,310 vistas' },
+        { src:'https://player.vimeo.com/video/499134794', title:'Cuidado para tu Motor Diésel',             desc:'Consejos y mejores prácticas para mayor durabilidad en motores de trabajo pesado.',  dur:'5:15', cat:'Capacitación',       line:'Automotriz', link:'https://vimeo.com/499134794', views:'1,567 vistas' },
+        { src:'https://player.vimeo.com/video/580012400', title:'Guía Técnica de Lubricación Industrial',   desc:'Todo lo que necesitas saber sobre la selección y aplicación de lubricantes industriales.', dur:'6:50', cat:'Industria',      line:'Industria',  link:'https://vimeo.com/580012400', views:'890 vistas'   },
+        { src:'https://player.vimeo.com/video/452001751', title:'Sistemas de Filtración Avanzados',         desc:'Descubre cómo los sistemas de filtración modernos protegen tu motor de impurezas.', dur:'3:45', cat:'Capacitación', line:'Automotriz', link:'https://vimeo.com/452001751', views:'1,200 vistas' },
+        { src:'https://player.vimeo.com/video/884300735', title:'Mantenimiento Preventivo Efectivo',         desc:'Aprende las mejores prácticas para extender la vida útil de tu equipo.', dur:'4:12', cat:'Capacitación', line:'Industria',  link:'https://vimeo.com/884300735', views:'950 vistas'   }
+      ],
+      rec: [
+        { src:'https://player.vimeo.com/video/76979871',  title:'Mobil Delvac 1300 Super',                 desc:'Rendimiento y protección superior de la línea Mobil Delvac para tu motor diésel.', dur:'2:45', cat:'Lubricantes diésel', line:'Industria',  link:'https://vimeo.com/76979871',  views:'1,892 vistas' },
+        { src:'https://player.vimeo.com/video/135993600', title:'Mobil Delvac MX ESP',                      desc:'Protección avanzada para motores diésel modernos con tecnología de última generación.', dur:'1:58', cat:'Automotriz',    line:'Automotriz', link:'https://vimeo.com/135993600', views:'987 vistas'   },
+        { src:'https://player.vimeo.com/video/362493786', title:'Innovación Mobil – Serie Industrial',      desc:'Descubre la línea completa de soluciones industriales Mobil.',  dur:'3:30', cat:'Industria',            line:'Industria',  link:'https://vimeo.com/362493786', views:'745 vistas'   },
+        { src:'https://player.vimeo.com/video/440448931', title:'Mobil Pegasus – Compresores de Gas',       desc:'Soluciones especializadas para la industria de compresores.',   dur:'2:12', cat:'Gas / Industrial',      line:'CVL',        link:'https://vimeo.com/440448931', views:'512 vistas'   },
+        { src:'https://player.vimeo.com/video/76979871', title:'Aceites Sintéticos Premium Mobil',         desc:'Rendimiento superior y protección duradera para motores de última generación.', dur:'3:58', cat:'Automotriz',    line:'Automotriz', link:'https://vimeo.com/76979871', views:'1,450 vistas' },
+        { src:'https://player.vimeo.com/video/135993600', title:'Soluciones para Flotillas Comerciales',     desc:'Optimiza la eficiencia y reduce costos operacionales en tu flota de vehículos.', dur:'2:35', cat:'Automotriz',    line:'Automotriz', link:'https://vimeo.com/135993600', views:'876 vistas'   }
+      ],
+      his: [
+        { src:'https://player.vimeo.com/video/499134794', title:'Cuidado para tu Motor',   desc:'Visto hace 2 horas. Mejores prácticas para mayor durabilidad de motores.',       dur:'5:15', cat:'Capacitación', line:'Automotriz', link:'https://vimeo.com/499134794', views:'1,567 vistas' },
+        { src:'https://player.vimeo.com/video/884300735', title:'Tecnología que Protege',  desc:'Visto ayer. Fundamentos de la tecnología de protección avanzada de Mobil.',      dur:'4:28', cat:'Capacitación', line:'Industria',  link:'https://vimeo.com/884300735', views:'2,310 vistas' },
+        { src:'https://player.vimeo.com/video/135993600', title:'Mobil Delvac MX ESP',     desc:'Visto hace 3 días. Protección avanzada para motores diésel modernos.',           dur:'1:58', cat:'Automotriz',   line:'Automotriz', link:'https://vimeo.com/135993600', views:'987 vistas'   },
+        { src:'https://player.vimeo.com/video/362493786', title:'Innovación Mobil Industrial', desc:'Visto hace 5 días. Línea completa de soluciones industriales.',               dur:'3:30', cat:'Industria',    line:'Industria',  link:'https://vimeo.com/362493786', views:'745 vistas'   },
+        { src:'https://player.vimeo.com/video/499134794', title:'Lubricantes para Equipos Pesados',       desc:'Visto hace 1 semana. Descubre las ventajas de Mobil para maquinaria industrial.', dur:'2:50', cat:'Industria', line:'Industria', link:'https://vimeo.com/499134794', views:'623 vistas' },
+        { src:'https://player.vimeo.com/video/884300735', title:'Eficiencia en Motores Diésel',            desc:'Visto hace 8 días. Optimiza el rendimiento y reduce consumo de combustible.', dur:'4:05', cat:'Capacitación', line:'Automotriz', link:'https://vimeo.com/884300735', views:'1,102 vistas' }
+      ]
+    };
+    const v = data[section][idx];
+    loadDetail(v.src, v.title, v.desc, v.dur, v.cat, v.line, v.link, v.views);
+  }
+
+  /* ── Cargar datos en la vista detalle ────────── */
+  function loadDetail(src, title, desc, dur, cat, line, link, views) {
+    document.getElementById('detail-iframe').src               = src;
+    document.getElementById('detail-title').textContent        = title;
+    document.getElementById('detail-desc').textContent         = desc;
+    document.getElementById('detail-cat-pill').textContent     = cat;
+    document.getElementById('detail-line-pill').textContent    = line;
+    document.getElementById('detail-vimeo-link').href          = link;
+    document.getElementById('detail-views').textContent        = views;
+    document.getElementById('view-listing').style.display      = 'none';
+    document.getElementById('view-detail').style.display       = 'block';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  /* ── Cambiar video dentro del detalle ────────── */
+  function switchDetailVideo(src, title, desc, dur, cat, line, link, views) {
+    loadDetail(src, title, desc, dur, cat, line, link, views);
+  }
+
+  /* ── Volver al listado ────────────────────────── */
+  function goBack() {
+    document.getElementById('view-detail').style.display  = 'none';
+    document.getElementById('view-listing').style.display = 'block';
+    document.getElementById('detail-iframe').src          = '';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  /* ── Control del Video Principal ─────────────── */
+  function playMainVideo() {
+    const container = document.getElementById('main-video-container');
+    const iframe = document.getElementById('main-iframe');
+    const src = iframe.src;
+    
+    // Añadir autoplay al src si no lo tiene
+    if (src.indexOf('autoplay=1') === -1) {
+      iframe.src = src.replace('autoplay=0', 'autoplay=1');
+    }
+    
+    container.classList.add('playing');
+  }
+</script>
+
+</body>
+</html>
